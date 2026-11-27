@@ -10,8 +10,8 @@ with open('input.yaml', 'r') as yaml_file:
 with open('satellite_names.yaml', 'r') as yaml_file:
     satNameFile = yaml.safe_load(yaml_file)
 satIndex = inputFile["satellite_information"]["sat_name_index"]
-if satIndex > 76:
-    print("Warning: Satellite name index must be between 1 to 76. Please look inside <satellite_names.yaml>.")
+if satIndex not in satNameFile:
+    print("Warning: Satellite name index must be between 1 to " + str(len(satNameFile)) + ". Please look inside <satellite_names.yaml>.")
     print("exiting ..")
     exit()
 data_time_interval = inputFile["satellite_information"]["data_time_interval"]
@@ -44,7 +44,7 @@ for hourstep in range(hours_diff):
         lon = float(lon1[1:])
         lat1 = var[1]
         lat = float(lat1[1:])
-        if lat<40 and lat>4 and lon>34 and lon<74 :
+        if south_latitude < lat < north_latitude and west_longitude < lon < east_longitude:
                 print("      FOUND lat lon: " + str(lat) + " " + str(lon) + str(mytime))
                 good_time.append(mytime.strftime("%Y")+str('{:03d}'.format(mytime.timetuple().tm_yday))+"_"+mytime.strftime("%H%M")) #Year + day of year
 
